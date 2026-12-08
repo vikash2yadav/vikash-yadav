@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import DownloadRoundedIcon from "@mui/icons-material/DownloadRounded";
 import GitHubIcon from "@mui/icons-material/GitHub";
@@ -7,6 +8,39 @@ import MailOutlineRoundedIcon from "@mui/icons-material/MailOutlineRounded";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import { profileInfo } from "../../constant/sampleData";
+
+import styled, { keyframes } from "styled-components";
+import Button from "../Button";
+// import profileImg from "../../vikash.png";
+
+const words = [
+  "Vikash Yadav",
+  "Developer",
+  "Programmer",
+ // "Android Developer",
+  "Coder",
+];
+
+// cursor blink
+const blink = keyframes`
+  50% { opacity: 0; }
+`;
+
+const TypingText = styled.h2`
+  font-size: 3rem;
+  font-weight: 700;
+  color: #dc2626;
+  display: inline-flex;
+  align-items: center;
+
+  span {
+    margin-left: 5px;
+    width: 2px;
+    height: 1em;
+    background: currentColor;
+    animation: ${blink} 1s infinite;
+  }
+`;
 
 const MainBox = () => {
   const [roleIndex, setRoleIndex] = useState(0);
