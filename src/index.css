@@ -2,15 +2,35 @@
 @tailwind components;
 @tailwind utilities;
 
-* {
-    margin: 0;
+@layer base {
+  html {
     scroll-behavior: smooth;
-    /* font-family: 'Roboto' */
+    scroll-padding-top: 84px;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   }
 
-  /* *{
-    background-color: #f4f1f1;
-} */
-/* body {
-    cursor: url("./images/cursor.png") 100 100, auto;
-  } */
+  body {
+    margin: 0;
+    color: #0f172a;
+    background-color: #ffffff;
+    overflow-x: hidden;
+  }
+}
+
+.bg-dot-pattern {
+  background-image: radial-gradient(rgba(15, 23, 42, 0.09) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@keyframes blinkCursor {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: blinkCursor 1s infinite;
+}

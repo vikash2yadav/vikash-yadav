@@ -1,76 +1,60 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from "react";
 
-const SmallBox = ({ title, description }) => {
- const [count, setCount] = useState(0);
- const [hasAnimated, setHasAnimated] = useState(false);
- const boxRef = useRef(null);
+const SmallBox = ({ title, numericValue, suffix = "", description }) => {
+  const target = Number.isFinite(numericValue)
+    ? numericValue
+    : parseInt(title, 10) || 0;
+  const [count, setCount] = useState(0);
+  const [hasAnimated, setHasAnimated] = useState(false);
+  const boxRef = useRef(null);
 
- useEffect(() => {
-   const observer = new IntersectionObserver(
-     ([entry]) => {
-       if (entry.isIntersecting && !hasAnimated) {
-         startCounting();
-         setHasAnimated(true);
-       }
-     },
-     { threshold: 0.3 }
-   );
+  useEffect(() => {
+    const node = boxRef.current;
+    if (!node || hasAnimated) return;
 
-   if (boxRef.current) observer.observe(boxRef.current);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setHasAnimated(true);
+        }
+      },
+      { threshold: 0.3 }
+    );
 
-   return () => {
-     if (boxRef.current) observer.unobserve(boxRef.current);
-   };
- }, [hasAnimated]);
+    observer.observe(node);
+    return () => observer.unobserve(node);
+  }, [hasAnimated]);
 
- const startCounting = () => {
-   let start = 0;
-   const end = parseInt(title, 10) || 0;
-   const duration = 2000; // fixed 2 seconds
-   const frameRate = 16; // ~60fps
-   const totalFrames = Math.round(duration / frameRate);
-   const increment = end / totalFrames;
+  useEffect(() => {
+    if (!hasAnimated) return;
 
-   const timer = setInterval(() => {
-     start += increment;
-     if (start >= end) {
-       start = end;
-       clearInterval(timer);
-     }
-     setCount(Math.floor(start));
-   }, frameRate);
- };
+    let frame = 0;
+    const totalFrames = 45;
+    const timer = setInterval(() => {
+      frame += 1;
+      const progress = Math.min(frame / totalFrames, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.round(target * eased));
+      if (progress >= 1) {
+        clearInterval(timer);
+      }
+    }, 20);
 
- return (
-   <div
-     ref={boxRef}
-     className="hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 ease-out rounded-xl"
-     style={styles.maindiv}
-   >
-     {/* Counter */}
-     <h1 className="text-4xl font-bold text-red-600 mb-3">
-       {count}
-     </h1>
+    return () => clearInterval(timer);
+  }, [hasAnimated, target]);
 
-     {/* Description */}
-     <p className="text-lg text-gray-600">{description}</p>
-   </div>
- );
-};
-
-const styles = {
- maindiv: {
-   border: '1px solid #f3f3f3',
-   padding: '20px 10px',
-   textAlign: 'center',
-   marginBottom: "10px",
-   width: '250px',
-   height: 'auto',
-   transition: 'all 0.5s',
-   boxShadow: '0 4px 12px rgba(0, 0, 0, 0.08)',
-   background: 'white',
- },
+  return (
+    <div
+      ref={boxRef}
+      className="rounded-2xl border border-slate-200/80 bg-white p-6 text-center shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-rose-200 hover:shadow-soft"
+    >
+      <div className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+        {hasAnimated ? count : target}
+        {suffix && <span className="text-rose-600">{suffix}</span>}
+      </div>
+      <p className="mt-2 text-sm font-medium text-slate-500">{description}</p>
+    </div>
+  );
 };
 
 export default SmallBox;
-

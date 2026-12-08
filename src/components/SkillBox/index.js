@@ -1,39 +1,18 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
+import React from "react";
 
-const SkillBox = (props) => {
+const SkillBox = ({ title, level }) => {
+  const isCore = level === "Core";
   return (
-    <>
-  <Link>
-  <div className={props.className} style={styles.maindiv} >
-  <div style={styles.imageMainDiv} className='text-xl'>
-    {props.title}
-    <img style={styles.image} src={props.logo} alt="" className='h-5 w-5 mx-2'/>
-    </div>
-  </div>
-  </Link> 
-    </>
-  )
-}
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors ${
+        isCore
+          ? "border-slate-200 bg-slate-900 text-white"
+          : "border-slate-200 bg-slate-50 text-slate-700 hover:border-rose-200 hover:bg-rose-50/60"
+      }`}
+    >
+      <span>{title}</span>
+    </span>
+  );
+};
 
-const styles = {
-    maindiv:{
-        border: '1px solid',
-        padding: "20px",
-        marginBottom:"30px",
-        minWidth: "250px",
-        transition: "0.5s"
-    },
-    imageMainDiv: {
-      display: "flex",
-      justifyContent: "center",
-      alignItems:"center",
-      fontFamily: 'Roboto'
-    },
-    image:{
-        borderRadius: "50%"
-    }
-}
-
-
-export default SkillBox
+export default SkillBox;

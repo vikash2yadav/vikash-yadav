@@ -1,14 +1,21 @@
-import React, { lazy, Suspense }  from 'react'
-import { Routes, Route} from 'react-router-dom'
-import Home from './pages/Home'
+import React, { Suspense } from "react";
+import { Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
 import Loader from "./components/Loader";
 
 const App = () => {
   return (
-    
-        <Routes>
+    <Routes>
       <Route
-        path="/" 
+        path="/"
+        element={
+          <Suspense fallback={<Loader />}>
+            <Home />
+          </Suspense>
+        }
+      />
+      <Route
+        path="*"
         element={
           <Suspense fallback={<Loader />}>
             <Home />
@@ -16,8 +23,7 @@ const App = () => {
         }
       />
     </Routes>
+  );
+};
 
-  )
-}
-
-export default App
+export default App;

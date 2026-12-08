@@ -1,19 +1,27 @@
-import React from 'react'
+import React from "react";
 
-const Button = (props) => {
+const Button = ({
+  name,
+  className = "",
+  type = "button",
+  style,
+  onClick,
+  label,
+  disabled = false,
+  children,
+}) => {
   return (
-    <>
-      <button
-        name={props.name}
-        className={props.className}
-        type={props.type}
-        style={props.style}
-        onClick={props.onClick}
-      >
-      {props.label} 
-      </button>
-    </>
-  )
-}
+    <button
+      name={name}
+      type={type}
+      style={style}
+      onClick={onClick}
+      disabled={disabled}
+      className={`inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 ${className}`}
+    >
+      {label || children}
+    </button>
+  );
+};
 
-export default Button
+export default Button;

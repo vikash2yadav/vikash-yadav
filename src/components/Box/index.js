@@ -1,54 +1,38 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
+import React from "react";
 
-const Box = (props) => {
-  return (
-    <>
-      <div className='mx-5 h-30 hover:shadow-md' style={styles.maindiv} >
-        <div style={styles.imageMainDiv}>
-          <div style={{ width: "100px", height: "100px", borderRadius: "50%" }}
-            className='mb-5 bg-red-600 flex justify-center items-center'
-          >
-            <div className='text-white' >
-              {props.logo}
-            </div>
-          </div>
-
-        </div>
-        <h1 className='text-black text-xl font-semibold mb-5'>{props.title}</h1>
-
-        <p className='text-m text-gray-500'>
-          {props.add ? (props.add)
-            : (<Link to={props?.to} className='text-m text-blue-500' target='_blank'>
-              {props.description}
-            </Link>
-            )
-          }
-        </p>
+const Box = ({ logo, title, value, href, hint }) => {
+  const content = (
+    <div className="group flex items-start gap-4 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:border-rose-200 hover:shadow-soft">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-rose-600 transition-colors group-hover:bg-rose-600 group-hover:text-white">
+        {logo}
       </div>
-    </>
-  )
-}
+      <div className="min-w-0">
+        <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+          {title}
+        </p>
+        <p className="mt-1 truncate text-sm font-semibold text-slate-900 group-hover:text-rose-700">
+          {value}
+        </p>
+        {hint && <p className="mt-0.5 text-xs text-slate-500">{hint}</p>}
+      </div>
+    </div>
+  );
 
-
-const styles = {
-  maindiv: {
-    border: '1px solid white',
-    borderRadius: "5px",
-    padding: "20px 10px",
-    marginBottom: "30px",
-    paddingBottom:"30px",
-    textAlign: "center",
-    width: "250px",
-    height: "auto",
-    transition: 'all 0.5s',
-    boxShadow: '0 4px 8px rgba(0, 0, 0, 0.3)', // Add box shadow here
-  },
-  imageMainDiv: {
-    display: "flex",
-    justifyContent: "center",
-    alignItems: "center",
+  if (!href) {
+    return content;
   }
-}
 
-export default Box
+  const isExternal = href.startsWith("http");
+  return (
+    <a
+      href={href}
+      target={isExternal ? "_blank" : undefined}
+      rel={isExternal ? "noopener noreferrer" : undefined}
+      className="block focus:outline-none"
+    >
+      {content}
+    </a>
+  );
+};
+
+export default Box;

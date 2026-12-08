@@ -1,44 +1,63 @@
-import React from 'react'
-import "./blog.css"
+import React from "react";
+import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 
-const BlogBox = (props) => {
+const BlogBox = ({ image, date, readTime, field, title, description, onRead }) => {
   return (
-    <>
-      <div className='blog-box mx-5 h-30 hover:shadow-md' style={styles.maindiv} >
-        <div style={styles.imageMainDiv}>
-          <div style={{ width: "100%", height: "150px" }}
-            className='mb-5 bg-red-100 flex '
-          >
-               <img style={styles.img} className='w-full h-full' src={props?.image} alt="" />
+    <article
+      onClick={onRead}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onRead();
+        }
+      }}
+      className="group flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-rose-200 hover:shadow-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
+    >
+      <div className="aspect-[16/10] w-full overflow-hidden bg-slate-100">
+        <img
+          src={image}
+          alt={title}
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      </div>
+
+      <div className="flex flex-1 flex-col justify-between p-6">
+        <div>
+          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
+            <span className="rounded-md bg-rose-50 px-2 py-0.5 font-semibold text-rose-700">
+              {field}
+            </span>
+            <span>·</span>
+            <span>{date}</span>
+            {readTime && (
+              <>
+                <span>·</span>
+                <span>{readTime}</span>
+              </>
+            )}
           </div>
-          <p className='px-2 text-xs text-gray-400 mb-5'>{props.date} | {props.feild}</p>
-          <h1 className='text-m mb-5 px-2'>{props.title}</h1>
-          <p className='px-2 mb-5 text-gray-500'>{props.description}</p>
+
+          <h3 className="mt-3 text-lg font-bold leading-snug text-slate-900 transition-colors group-hover:text-rose-600">
+            {title}
+          </h3>
+
+          <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-slate-600">
+            {description}
+          </p>
+        </div>
+
+        <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-900 transition-colors group-hover:text-rose-600">
+          Read article
+          <ArrowForwardRoundedIcon
+            sx={{ fontSize: 16 }}
+            className="transition-transform group-hover:translate-x-1"
+          />
         </div>
       </div>
-    </>
-  )
-}
+    </article>
+  );
+};
 
-
-const styles = {
-  maindiv: {
-    border: '1px solid white',
-    marginBottom: "30px",
-    paddingBottom: "30px",
-    textAlign: "center",
-    minWidth: "250px",
-    maxWidth: "300px",
-    height: "auto",
-    transition: 'all 0.5s',
-    boxShadow: '0 4px 8px rgba(0, 0, 0, 0.1)', // Add box shadow here
-  },
-  imageMainDiv: {
-    display: "flex",
-    // justifyContent: "center",
-    flexDirection: "column",
-    textAlign: "left"
-  }
-}
-
-export default BlogBox
+export default BlogBox;

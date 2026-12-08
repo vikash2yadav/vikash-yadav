@@ -1,170 +1,108 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
+import OpenInNewRoundedIcon from "@mui/icons-material/OpenInNewRounded";
 import SmallBox from "../../../components/smallBox";
 import { projectDetail, projectDetailInfo } from "../../../constant/sampleData";
 
 const Works = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const [typedText, setTypedText] = useState("");
-  const [hasTyped, setHasTyped] = useState(false);
-  const title = "Our Projects";
-
-  useEffect(() => {
-    if (isVisible && !hasTyped) {
-      let index = 0;
-      const type = () => {
-        if (index <= title.length) {
-          setTypedText(title.slice(0, index));
-          index++;
-          setTimeout(type, 120);
-        } else {
-          setHasTyped(true);
-        }
-      };
-      type();
-    }
-  }, [isVisible, hasTyped]);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop =
-        window.pageYOffset || document.documentElement.scrollTop;
-      setIsVisible(scrollTop > 500);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
   return (
-    <>
-      <div style={styles.maindiv} id="project">
-        <h1 className="text-5xl mb-4 text-center font-serif text-gray-700 font-semibold">
-          {typedText}
-          <span style={styles.blinking_cursor}>|</span>
-        </h1>
-
-        <div className="w-full h-1 mb-8 flex justify-center">
-          <div className="w-10 h-1 bg-red-700 mb-20 rounded-lg"></div>
+    <section
+      id="project"
+      className="border-y border-slate-100 bg-slate-50/70 py-20 lg:py-28"
+    >
+      <div className="mx-auto max-w-6xl px-6 sm:px-10">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-rose-600">
+              Selected Work
+            </p>
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+              Featured Projects
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-slate-600">
+              Production web applications built with modern React, Node.js, and
+              RESTful backend architectures.
+            </p>
+          </div>
         </div>
 
-        <p className="mb-20 mx-4 text-center text-gray-400 text-m">
-          🌟 Explore my diverse range of projects that showcase my skills and creativity.
-        </p>
-
-        <div style={styles.seconddiv}>
-          {projectDetail.map((item, index) => (
-            <div
-              key={index}
-              className="project-card w-full md:w-1/3"
-              style={{ height: "300px", marginBottom: "2px" }}
+        {/* Project Cards */}
+        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
+          {projectDetail.map((project) => (
+            <article
+              key={project.title}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-rose-200 hover:shadow-soft"
             >
-              <a href={item?.link} target="_blank" rel="noopener noreferrer">
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100"
+              >
                 <img
-                  src={item?.image}
-                  alt={item?.title}
-                  className="project-img"
+                  src={project.image}
+                  alt={project.title}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-
-                <div className="project-overlay">
-                  <h3>{item?.title}</h3>
-                  <p>{item?.description}</p>
-                  <br/>
-                  <h3>{item?.description2}</h3>
-                </div>
+                <span className="absolute right-4 top-4 rounded-full bg-slate-900/85 px-3 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+                  {project.status}
+                </span>
               </a>
-            </div>
+
+              <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                <div>
+                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-rose-600">
+                    {project.category}
+                  </p>
+                  <h3 className="mt-1.5 text-xl font-bold text-slate-900">
+                    {project.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                    {project.description}
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {project.tech.map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-lg bg-slate-100 px-2.5 py-1 font-mono text-xs font-medium text-slate-700"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-6 border-t border-slate-100 pt-5">
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 transition-colors hover:text-rose-600"
+                  >
+                    Visit Live Application
+                    <OpenInNewRoundedIcon sx={{ fontSize: 16 }} />
+                  </a>
+                </div>
+              </div>
+            </article>
           ))}
         </div>
 
-        <div style={styles.seconddiv} className="mb-20">
-          {projectDetailInfo.map((item, index) => (
+        {/* Highlights Strip */}
+        <div className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-6">
+          {projectDetailInfo.map((stat) => (
             <SmallBox
-              key={index}
-              title={item?.value}
-              description={item?.title}
+              key={stat.title}
+              title={stat.value}
+              numericValue={stat.numericValue}
+              suffix={stat.suffix}
+              description={stat.title}
             />
           ))}
         </div>
       </div>
-
-      {/* CSS INSIDE SAME FILE */}
-      <style>{`
-        .project-card {
-          position: relative;
-          overflow: hidden;
-        }
-
-        .project-card a {
-          display: block;
-          height: 100%;
-        }
-
-        .project-img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          transition: transform 0.5s ease;
-        }
-
-        .project-card:hover .project-img {
-          transform: scale(1.1);
-        }
-
-        .project-overlay {
-          position: absolute;
-          top: 0;
-          left: 0;
-          height: 100%;
-          width: 100%;
-          background: rgba(0, 0, 0, 0.75);
-          color: white;
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          align-items: center;
-          text-align: center;
-          padding: 20px;
-          opacity: 0;
-          transition: opacity 0.4s ease;
-        }
-
-        .project-card:hover .project-overlay {
-          opacity: 1;
-        }
-
-        .project-overlay h3 {
-          font-size: 20px;
-          font-weight: 600;
-          margin-bottom: 10px;
-        }
-
-        .project-overlay p {
-          font-size: 14px;
-          line-height: 1.4;
-        }
-      `}</style>
-    </>
+    </section>
   );
-};
-
-const styles = {
-  maindiv: {
-    width: "100%",
-    backgroundColor: "#fff",
-    padding: "100px 0px",
-  },
-  seconddiv: {
-    display: "flex",
-    flexWrap: "wrap",
-    justifyContent: "space-evenly",
-    marginBottom: "100px",
-  },
-  blinking_cursor: {
-    fontWeight: 100,
-    fontSize: "30px",
-    color: "red",
-    animation: "blink 0.7s infinite",
-  },
 };
 
 export default Works;

@@ -1,171 +1,207 @@
-// components/AIChatInterface.js
-import React, { useState, useEffect } from 'react';
-import './chatbot.css'; 
-import CloseIcon from '@mui/icons-material/Close';
+import React, { useState, useEffect, useRef } from "react";
+import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
+import SendRoundedIcon from "@mui/icons-material/SendRounded";
+import SmartToyOutlinedIcon from "@mui/icons-material/SmartToyOutlined";
+import { profileInfo } from "../../constant/sampleData";
 
-// Define your suggested questions here (IDs are now unique!)
 const SUGGESTED_QUESTIONS = [
-  // Greetings & Professional Engagement
-  { id: 1, text: "Hello, Vikash" },
-  { id: 2, text: "Let's Work Together?" },
-  { id: 3, text: "Best Of Luck" },
-  
-  // Core Portfolio Questions
-  { id: 101, text: "What are your top 3 projects?" },
-  { id: 102, text: "What technologies do you specialize in?" },
-  { id: 103, text: "What is your most recent project?" },
-  { id: 104, text: "Can you send me a link to your resume?" },
-  { id: 105, text: "What kind of work are you looking for?" },
-  { id: 106, text: "Do you use TypeScript or JavaScript?" },
-  { id: 107, text: "What is the best way to contact you?" },
-  { id: 108, text: "What are your preferred working hours?" },
-  
-  // Closings
-  { id: 201, text: "Thank You, Bye" },
+  { id: 1, text: "What technologies do you specialize in?" },
+  { id: 2, text: "Tell me about your featured projects" },
+  { id: 3, text: "What is your educational background?" },
+  { id: 4, text: "How can I download your resume?" },
+  { id: 5, text: "What roles are you looking for?" },
+  { id: 6, text: "How can I contact Vikash?" },
 ];
 
+const getAssistantReply = (messageText) => {
+  const q = messageText.toLowerCase();
+
+  if (q.includes("hello") || q.includes("hi ") || q === "hi" || q.includes("hey")) {
+    return `Hello! I'm ${profileInfo.name}'s portfolio assistant. Ask me about his tech stack, projects, education, resume, or availability.`;
+  }
+  if (q.includes("project") || q.includes("work") || q.includes("portfolio")) {
+    return "Vikash's featured live projects include the Task & Finance Manager (React, Node.js, Express, MongoDB) at task-web-hcsi.onrender.com and this Developer Portfolio Platform built with React, Tailwind CSS, and EmailJS. Check the Projects section for live links.";
+  }
+  if (
+    q.includes("tech") ||
+    q.includes("stack") ||
+    q.includes("skill") ||
+    q.includes("typescript") ||
+    q.includes("javascript")
+  ) {
+    return "Vikash specializes in the MERN stack—React.js, Node.js, Express.js, and MongoDB—along with JavaScript (ES6+), TypeScript, Tailwind CSS, Material UI, MySQL, and Swagger/OpenAPI.";
+  }
+  if (
+    q.includes("education") ||
+    q.includes("degree") ||
+    q.includes("mca") ||
+    q.includes("bca") ||
+    q.includes("college")
+  ) {
+    return "Vikash is completed his Master of Computer Applications (M.C.A., 2023–2026) at Sabarmati University after completing his B.C.A. (7.0 SGPA) at Navgujarat College of Computer Applications, Ahmedabad.";
+  }
+  if (q.includes("resume") || q.includes("cv") || q.includes("hire")) {
+    return "You can download Vikash's resume anytime using the 'Resume' button in the top navigation bar or the 'Download CV' button in the Hero and About sections.";
+  }
+  if (
+    q.includes("role") ||
+    q.includes("looking for") ||
+    q.includes("available") ||
+    q.includes("opportunity") ||
+    q.includes("job")
+  ) {
+    return "Vikash is open to Full-Stack Developer and Frontend Engineer opportunities (remote or Ahmedabad/on-site), particularly roles working with React, Node.js, and modern JavaScript/TypeScript.";
+  }
+  if (
+    q.includes("contact") ||
+    q.includes("email") ||
+    q.includes("phone") ||
+    q.includes("reach") ||
+    q.includes("whatsapp")
+  ) {
+    return `You can reach Vikash directly via the Contact form on this page, by email at ${profileInfo.email}, or by phone/WhatsApp at ${profileInfo.phone}.`;
+  }
+  if (q.includes("thank") || q.includes("bye")) {
+    return "You're welcome! Feel free to reach out anytime via the Contact section. Have a great day!";
+  }
+
+  return "I can answer questions about Vikash's skills, featured projects, M.C.A./B.C.A. education, resume, and contact details. Try one of the quick questions below or use the Contact form to message him directly.";
+};
 
 const AIChatInterface = ({ onClose }) => {
   const [messages, setMessages] = useState([
-    { role: 'ai', text: "Hello! I'm the AI assistant of Vikash. Select a quick action below." }
+    {
+      role: "ai",
+      text: "Hi! I'm Vikash's portfolio assistant. Ask a question or choose a topic below.",
+    },
   ]);
-  const [input, setInput] = useState('');
+  const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const bodyRef = useRef(null);
 
-  // Core function to handle sending any message (quick reply or typed)
-  const sendMessage = async (messageText) => {
-    if (isLoading) return;
+  const sendMessage = (messageText) => {
+    if (isLoading || !messageText.trim()) return;
 
-    // 1. Add the user message to the chat history
-    setMessages(prev => [...prev, { role: 'user', text: messageText }]);
+    setMessages((prev) => [...prev, { role: "user", text: messageText }]);
     setIsLoading(true);
 
-    // --- 2. Custom Logic / Simulated API Call ---
-    try {
-      // Simulate API call delay
-      await new Promise(resolve => setTimeout(resolve, 1000)); 
-      
-      let finalResponse;
-      const normalizedMessage = messageText.toLowerCase();
-
-      // --- Custom Response Logic based on Quick Replies ---
-      
-      if (normalizedMessage.includes("hello, vikash")) {
-          finalResponse = "Hello! Vikash is currently focused on his next opportunity. As his AI assistant, I can provide immediate answers about his skills and portfolio. How can I help?";
-      } else if (normalizedMessage.includes("let's work together")) {
-          finalResponse = "That's fantastic! Vikash is eager for new collaborative opportunities. Please use the 'Contact' page to send a detailed inquiry, and he will respond quickly.";
-      } else if (normalizedMessage.includes("best of luck")) {
-          finalResponse = "Thank you so much! Your kind wishes are appreciated. Is there anything else I can show you about the portfolio?";
-      } else if (normalizedMessage.includes("top 3 projects")) {
-          finalResponse = "My top projects are Project E-commerce (React/Node), Project Vehicle Rental System (Next.js/PostgreSQL), and cuurently working on Society Management System (SAS) ! You can find links in the 'Works' section.";
-      } else if (normalizedMessage.includes("technologies")) {
-          finalResponse = "Vikash specializes in the MERN stack: MongoDB, Express, React, and Node.js, with expertise in advanced JavaScript/TypeScript and cloud deployment.";
-      } else if (normalizedMessage.includes("most recent project")) {
-          finalResponse = "His most recent finished project is a real-time chat application built with Next.js, WebSockets, and a Serverless backend. Details are in the 'Works' section.";
-      } else if (normalizedMessage.includes("resume")) {
-          finalResponse = "Certainly! You can download Vikash's resume directly from the 'About' section, or contact him via the 'Contact' form for a personalized copy.";
-      } else if (normalizedMessage.includes("work are you looking for")) {
-          finalResponse = "Vikash is currently seeking a role as a Full-Stack or Frontend Developer, focusing on challenging projects in React/Next.js environments.";
-      } else if (normalizedMessage.includes("typescript or javascript")) {
-          finalResponse = "Vikash is highly proficient in both, but strongly prefers TypeScript for scalable applications to improve maintainability and catch bugs early.";
-      } else if (normalizedMessage.includes("best way to contact you")) {
-          finalResponse = "The fastest way to reach Vikash is through the 'Contact' form on this website or by connecting on LinkedIn (link in the footer).";
-      } else if (normalizedMessage.includes("preferred working hours")) {
-          finalResponse = "Vikash is flexible but typically follows a standard 9 AM - 5 PM schedule in the IST timezone, while always ensuring deadlines are met.";
-      } else if (normalizedMessage.includes("thank you, bye") || normalizedMessage.includes("thank you") || normalizedMessage.includes("bye")) {
-          // Add conversational closing
-          finalResponse = "You're welcome! Feel free to click the chat button again if you have more questions. Have a great day!";
-      } else {
-          // Fallback response for custom typed questions
-          // *** IMPORTANT: This is where your REAL AI API call (e.g., Gemini) would go ***
-         finalResponse =
-    "⚠️ I am currently limited to predefined questions.\n\n" +
-    "Vikash is actively working on improving this feature.\n\n" +
-    "👉 Please choose a question from the suggested options below to get an instant response.";
-      }
-
-      setMessages(prev => [...prev, { role: 'ai', text: finalResponse }]);
-      
-    } catch (error) {
-      setMessages(prev => [...prev, { role: 'ai', text: "Sorry, I'm having trouble connecting to the AI. Please try again later." }]);
-      console.error("AI Chat Error:", error);
-    } finally {
+    setTimeout(() => {
+      const reply = getAssistantReply(messageText);
+      setMessages((prev) => [...prev, { role: "ai", text: reply }]);
       setIsLoading(false);
-    }
-    // -----------------------------------------------------------------------
+    }, 350);
   };
-  
-  // Handles the form submission (typed message)
+
   const handleSend = (e) => {
     e.preventDefault();
     if (!input.trim() || isLoading) return;
-    
-    const userMessage = input.trim();
-    setInput('');
-    sendMessage(userMessage);
+    const text = input.trim();
+    setInput("");
+    sendMessage(text);
   };
-  
-  // Handles the quick reply button click
-  const handleQuickReply = (questionText) => {
-      sendMessage(questionText);
-  };
-  
-  // Scrolls to bottom whenever messages change
+
   useEffect(() => {
-    const chatBody = document.querySelector('.chat-body');
-    if (chatBody) {
-      chatBody.scrollTop = chatBody.scrollHeight;
+    if (bodyRef.current) {
+      bodyRef.current.scrollTop = bodyRef.current.scrollHeight;
     }
-  }, [messages]);
+  }, [messages, isLoading]);
 
   return (
-    <div className="chat-window-overlay">
-      <div className="chat-window">
-        
-        <div className="chat-header">
-          <h3>Vikash's AI Assistant</h3>
-          <button onClick={onClose} className="close-button">
-            <CloseIcon />
-          </button>
+    <div className="fixed bottom-20 right-5 z-50 flex h-[480px] w-[calc(100vw-2.5rem)] max-w-[380px] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
+      {/* Header */}
+      <div className="flex items-center justify-between bg-slate-900 px-4 py-3.5 text-white">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-rose-600">
+            <SmartToyOutlinedIcon fontSize="small" />
+          </span>
+          <div>
+            <h3 className="text-sm font-bold leading-none">
+              Portfolio Assistant
+            </h3>
+            <p className="mt-1 text-[11px] text-slate-300">
+              Instant Q&amp;A about Vikash
+            </p>
+          </div>
         </div>
-        
-        <div className="chat-body">
-          {messages.map((msg, index) => (
-            <div key={index} className={`message ${msg.role}`}>
-              <p>{msg.text}</p>
-            </div>
-          ))}
-          {isLoading && <div className="message ai typing-indicator">...typing</div>}
-        </div>
-
-        {/* --- QUICK REPLY BUTTONS --- */}
-        <div className="quick-replies-container">
-          {SUGGESTED_QUESTIONS.map((q) => (
-            <button 
-              key={q.id} 
-              className="quick-reply-button"
-              onClick={() => handleQuickReply(q.text)}
-              disabled={isLoading}
-            >
-              {q.text}
-            </button>
-          ))}
-        </div>
-        {/* --------------------------- */}
-        
-        <form className="chat-input-form" onSubmit={handleSend}>
-          <input
-            type="text"
-            placeholder="Ask your own question..."
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            disabled={isLoading}
-          />
-          <button type="submit" disabled={isLoading || !input.trim()}>
-            Send
-          </button>
-        </form>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close assistant"
+          className="rounded-lg p-1 text-slate-300 transition-colors hover:bg-slate-800 hover:text-white"
+        >
+          <CloseRoundedIcon fontSize="small" />
+        </button>
       </div>
+
+      {/* Messages */}
+      <div
+        ref={bodyRef}
+        className="flex-1 space-y-3 overflow-y-auto bg-slate-50 p-4"
+      >
+        {messages.map((msg, index) => (
+          <div
+            key={index}
+            className={`flex ${
+              msg.role === "user" ? "justify-end" : "justify-start"
+            }`}
+          >
+            <div
+              className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed sm:text-sm ${
+                msg.role === "user"
+                  ? "rounded-br-sm bg-slate-900 text-white"
+                  : "rounded-bl-sm border border-slate-200 bg-white text-slate-700 shadow-sm"
+              }`}
+            >
+              {msg.text}
+            </div>
+          </div>
+        ))}
+        {isLoading && (
+          <div className="flex justify-start">
+            <div className="rounded-2xl rounded-bl-sm border border-slate-200 bg-white px-3.5 py-2 text-xs text-slate-400">
+              Thinking...
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Quick Prompts */}
+      <div className="flex max-h-24 flex-wrap gap-1.5 overflow-y-auto border-t border-slate-100 bg-white px-3 py-2.5">
+        {SUGGESTED_QUESTIONS.map((q) => (
+          <button
+            key={q.id}
+            type="button"
+            disabled={isLoading}
+            onClick={() => sendMessage(q.text)}
+            className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 transition-colors hover:border-rose-200 hover:bg-rose-50 hover:text-rose-700 disabled:opacity-50"
+          >
+            {q.text}
+          </button>
+        ))}
+      </div>
+
+      {/* Input Form */}
+      <form
+        onSubmit={handleSend}
+        className="flex items-center gap-2 border-t border-slate-200 bg-white p-3"
+      >
+        <input
+          type="text"
+          placeholder="Ask about skills, projects, CV..."
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          disabled={isLoading}
+          className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:border-rose-600 focus:bg-white focus:outline-none sm:text-sm"
+        />
+        <button
+          type="submit"
+          disabled={isLoading || !input.trim()}
+          aria-label="Send message"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-slate-900 text-white transition-colors hover:bg-rose-600 disabled:opacity-40"
+        >
+          <SendRoundedIcon sx={{ fontSize: 16 }} />
+        </button>
+      </form>
     </div>
   );
 };

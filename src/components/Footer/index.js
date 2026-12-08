@@ -1,23 +1,25 @@
-import React, { useState } from "react";
+import React from "react";
 import CallIcon from "@mui/icons-material/Call";
 import MailIcon from "@mui/icons-material/Mail";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import InstagramIcon from "@mui/icons-material/Instagram";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
-import { Link } from "react-router-dom";
-import GitHubIcon from '@mui/icons-material/GitHub';
-import FacebookIcon from "@mui/icons-material/Facebook";
+import GitHubIcon from "@mui/icons-material/GitHub";
+import { profileInfo } from "../../constant/sampleData";
 
-const Footer = (props) => {
-  const navItems = [
-    { component: "Home", to: "home" },
-    { component: "About", to: "about" },
-    { component: "Project", to: "project" },
-    { component: "Service", to: "service" },
-    { component: "Blog", to: "blog" },
-    { component: "Contact", to: "contact" },
-  ];
+const navItems = [
+  { label: "Home", id: "home" },
+  { label: "About", id: "about" },
+  { label: "Skills", id: "skills" },
+  { label: "Services", id: "service" },
+  { label: "Workflow", id: "process" },
+  { label: "Projects", id: "project" },
+  { label: "Articles", id: "blog" },
+  { label: "FAQ", id: "faq" },
+  { label: "Contact", id: "contact" },
+];
 
+const Footer = () => {
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -26,197 +28,130 @@ const Footer = (props) => {
   };
 
   return (
-    <>
-      <footer style={styles.footer}>
-        <div style={styles.secondDiv}>
-          <div style={styles.secondContainer}>
-            <div style={styles.secondColumns}>
-              <h1 className="text-2xl font-semibold mb-10">About Me</h1>
-              <div className="flex text-m" style={{ flexDirection: "column" }}>
-                <div className="mb-20 text-m" style={styles.aboutinfo}>
-                  {" "}
-                  I am dedicated to delivering innovative solutions that empower
-                  my clients. With a passion for technology and design, I strive
-                  to create exceptional user experiences across web and mobile
-                  platforms. My journey as a developer is fueled by a commitment
-                  to quality and excellence in every project I undertake. Join
-                  me as I transform ideas into reality and bring your visions to
-                  life!
-                </div>
-                <div className="flex justify-start align-start mb-10">
-                  <span
-                    className="mx-2 bg-gray-600 p-3"
-                    style={{ borderRadius: "50%" }}
+    <footer className="bg-slate-950 text-slate-300">
+      <div className="mx-auto max-w-6xl px-6 py-16 sm:px-10">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+          {/* Brand & Bio */}
+          <div className="md:col-span-5">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white font-mono text-sm font-bold text-slate-950">
+                {profileInfo.initials}
+              </span>
+              <span className="text-lg font-bold tracking-tight text-white">
+                {profileInfo.name}
+              </span>
+            </div>
+
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+              Full-Stack Web Developer building responsive interfaces and
+              scalable Node.js backends. Focused on clean architecture, clarity,
+              and reliable delivery.
+            </p>
+
+            <div className="mt-6 flex items-center gap-3">
+              <a
+                href={profileInfo.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900 text-slate-300 transition-colors hover:border-rose-500 hover:text-white"
+              >
+                <GitHubIcon fontSize="small" />
+              </a>
+              <a
+                href={`https://wa.me/${profileInfo.rawPhone}?text=${encodeURIComponent(
+                  "Hello Vikash!"
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900 text-slate-300 transition-colors hover:border-emerald-500 hover:text-white"
+              >
+                <WhatsAppIcon fontSize="small" />
+              </a>
+              <a
+                href={profileInfo.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900 text-slate-300 transition-colors hover:border-rose-500 hover:text-white"
+              >
+                <InstagramIcon fontSize="small" />
+              </a>
+              <a
+                href={`mailto:${profileInfo.email}`}
+                aria-label="Email"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-slate-800 bg-slate-900 text-slate-300 transition-colors hover:border-rose-500 hover:text-white"
+              >
+                <MailIcon fontSize="small" />
+              </a>
+            </div>
+          </div>
+
+          {/* Navigation Links */}
+          <div className="md:col-span-3">
+            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-white">
+              Navigation
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {navItems.map((item) => (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    onClick={() => scrollToSection(item.id)}
+                    className="text-slate-400 transition-colors hover:text-white"
                   >
-                    <Link
-                      to={`https://wa.me/${"7698661812"}?text=${encodeURIComponent(
-                        "Hello"
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {" "}
-                      <WhatsAppIcon />
-                    </Link>
-                  </span>
-
-                  <span
-                    className="mx-2 bg-gray-600 p-3"
-                    style={{ borderRadius: "50%" }}
-                  >
-                    <Link
-                      to="https://www.instagram.com/vikash_tech_brilliant/?hl=en"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      {" "}
-                      <InstagramIcon />
-                    </Link>
-                  </span>
-
-                  <span
-                    className="mx-2 bg-gray-600 p-3"
-                    style={{ borderRadius: "50%" }}
-                  >
-                    <Link to="https://github.com/vikash2yadav" target="_blank"
-                      rel="noopener noreferrer">
-                      {" "}
-                      <GitHubIcon />
-                    </Link>
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <div style={styles.secondColumns}>
-              <h1 className="text-2xl font-semibold mb-10">Links</h1>
-              <ul className="text-m" style={styles.linkList}>
-                {navItems.map((item) => (
-                  <li className="mb-2">
-                    {" "}
-                    <Link
-                      className="hover:text-gray-300"
-                      onClick={() => scrollToSection(item.to)}
-                    >
-                      {" "}
-                      &#8594; <span className="mx-1">
-                        {item?.component}
-                      </span>{" "}
-                    </Link>{" "}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div style={styles.secondColumns}>
-              <h1 className="text-2xl font-semibold mb-10">Social Services</h1>
-              <ul className="text-m" style={styles.linkList}>
-                <li className="mb-2">
-                  {" "}
-                  <Link className="hover:text-gray-300" onClick={()=> alert("I am trying to delever best to our society from my side.")}>
-                    &#8594; <span className="mx-1"> For our society</span>
-                  </Link>{" "}
+                    {item.label}
+                  </button>
                 </li>
-                <li className="mb-2">
-                  {" "}
-                  <Link className="hover:text-gray-300" onClick={()=> alert(`Thank you 😊 for visiting...`)}>
-                    &#8594; <span className="mx-1"> For you</span>
-                  </Link>
-                </li>
-              </ul>
-            </div>
+              ))}
+            </ul>
+          </div>
 
-            <div style={styles.secondColumns}>
-              <h1 className="text-2xl font-semibold mb-10">
-                Have a Questions?
-              </h1>
-              <ul className="text-m" style={styles.linkList}>
-                <li className="mb-4">
-                  {" "}
-                  <Link className="hover:text-gray-300">
-                    <LocationOnIcon />
-                    <span className="mx-1">
-                      {" "}
-                      3, Prahladbhai ki chali, Metro Piller 59, Bhilwada,
-                      Amraiwadi, Ahmedabad - 380026
-                    </span>
-                  </Link>{" "}
-                </li>
-                <li className="mb-4">
-                  {" "}
-                  <Link className="hover:text-gray-300">
-                    {" "}
-                    <CallIcon /> <span className="mx-1">+91 76986 61812</span>
-                  </Link>{" "}
-                </li>
-                <li className="mb-4">
-                  {" "}
-                  <Link className="hover:text-gray-300">
-                    {" "}
-                    <MailIcon />
-                    <span className="mx-1"> vikash9412077@gmail.com</span>
-                  </Link>
-                </li>
-              </ul>
-            </div>
+          {/* Contact Summary */}
+          <div className="md:col-span-4">
+            <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-white">
+              Direct Contact
+            </h3>
+            <ul className="mt-4 space-y-3.5 text-sm text-slate-400">
+              <li className="flex items-start gap-2.5">
+                <LocationOnIcon
+                  sx={{ fontSize: 18 }}
+                  className="mt-0.5 shrink-0 text-rose-500"
+                />
+                <span>{profileInfo.fullAddress}</span>
+              </li>
+              <li>
+                <a
+                  href={`tel:+91${profileInfo.rawPhone}`}
+                  className="inline-flex items-center gap-2.5 transition-colors hover:text-white"
+                >
+                  <CallIcon sx={{ fontSize: 18 }} className="text-rose-500" />
+                  <span>{profileInfo.phone}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${profileInfo.email}`}
+                  className="inline-flex items-center gap-2.5 transition-colors hover:text-white"
+                >
+                  <MailIcon sx={{ fontSize: 18 }} className="text-rose-500" />
+                  <span>{profileInfo.email}</span>
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div className=" w-full mt-5 flex mb-10 text-m justify-center text-center">
-          <p className="text-m w-full" style={styles.linkList}>
-            copyright © 2024 | All rights reserved | This is made with &#9829;
-            by
-            <Link className="hover:text-gray-300"> Vikash Yadav </Link>{" "}
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-slate-800/80 pt-8 text-xs text-slate-500 sm:flex-row">
+          <p>
+            © {new Date().getFullYear()} {profileInfo.name}. All rights reserved.
           </p>
+          <p>Built with React &amp; Tailwind CSS</p>
         </div>
-      </footer>
-    </>
+      </div>
+    </footer>
   );
 };
-const styles = {
-  footer: {
-    backgroundColor: "#111",
-    color: "#fff",
-    padding: " 60px 40px",
-    fontFamily: "Arial, sans-serif",
-  },
-  secondDiv: {
-    color: "#fff",
-  },
-  secondContainer: {
-    padding: "50px 0px",
-    marginLeft: "0px",
-    display: "flex",
-    flexWrap: "wrap",
-  },
-  secondColumns: {
-    flex: "1",
-    margin: "0 10px",
-  },
-  column: {
-    flex: "1",
-    margin: "0 20px",
-  },
-  aboutinfo: {
-    color: "rgb(166, 168, 169)",
-    lineHeight: "30px",
-  },
-  linkList: {
-    listStyle: "none",
-    padding: "0",
-    margin: "0",
-    color: "rgb(166, 168, 169)",
-    "&:hover": {
-      color: "red",
-    },
-  },
-  socialIcons: {
-    fontSize: "24px",
-    marginLeft: "10px",
-  },
-  subsButton: {
-    backgroundColor: "blue",
-    color: "white",
-  },
-};
+
 export default Footer;

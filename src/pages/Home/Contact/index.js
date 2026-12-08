@@ -1,229 +1,221 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
+import emailjs from "@emailjs/browser";
+import SendRoundedIcon from "@mui/icons-material/SendRounded";
 import Button from "../../../components/Button";
 import Box from "../../../components/Box";
 import Input from "../../../components/Input";
 import TextArea from "../../../components/TextArea";
 import { contactDetailsData } from "../../../constant/sampleData";
-import emailjs from '@emailjs/browser';
 
-const Contact = (props) => {
- const [isVisible, setIsVisible] = useState(false);
- const [formData, setFormData] = useState({
-   name: "",
-   email_from: "",
-   phone: "",
-   message: "",
- });
- const [successMessage, setSuccessMessage] = useState("");
- const [errorMessage, setErrorMessage] = useState("");
- const [typedText, setTypedText] = useState("");
- const [hasTyped, setHasTyped] = useState(false);
- const title = "Contact Me";
- const [isSending, setIsSending] = useState(false);
+const Contact = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email_from: "",
+    phone: "",
+    message: "",
+  });
+  const [status, setStatus] = useState({ type: "", text: "" });
+  const [isSending, setIsSending] = useState(false);
 
- useEffect(() => {
-   if (isVisible && !hasTyped) {
-     let index = 0;
-     const type = () => {
-       if (index <= title.length) {
-         setTypedText(title.slice(0, index));
-         index++;
-         setTimeout(type, 120);
-       } else {
-         setHasTyped(true);
-       }
-     };
-     type();
-   }
- }, [isVisible, hasTyped]);
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
 
- useEffect(() => {
-   const handleScroll = () => {
-     const scrollTop =
-       window.pageYOffset || document.documentElement.scrollTop;
-     setIsVisible(scrollTop > 500);
-   };
+  const handleSubmit = (e) => {
+    e.preventDefault();
 
-   window.addEventListener("scroll", handleScroll);
-   return () => window.removeEventListener("scroll", handleScroll);
- }, []);
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email_from.trim();
+    const trimmedPhone = formData.phone.trim();
+    const trimmedMessage = formData.message.trim();
 
- const handleChange = (e) => {
-   const { name, value } = e.target;
-   setFormData({ ...formData, [name]: value });
- };
+    if (!trimmedName || !trimmedEmail || !trimmedPhone || !trimmedMessage) {
+      setStatus({
+        type: "error",
+        text: "Please complete all required fields before sending.",
+      });
+      return;
+    }
 
- const handleSubmit = (e) => {
-   e.preventDefault();
+    setIsSending(true);
+    setStatus({ type: "", text: "" });
 
-   if (formData.name === "" || formData.email_from === "" || formData.phone === "" || formData.message === "") {
-     setErrorMessage("Please fill in all fields.");
-     return;
-   }
-   setIsSending(true);
-   emailjs
-     .send("service_bd5ddzn", "template_cs48k49", {
-       email: "vy9412077@gmail.com",
-       email_from: formData.email_from,
-       phone: formData.phone,
-       name: formData.name,
-       message: formData.message,
-     }, "BS_EWmVp3PR54E3_I")
-     .then((response) => {
-       setSuccessMessage("Message sent successfully!");
-       setErrorMessage("");
-       setFormData({ name: "", email_from: "", phone: "", message: "" }); // Reset form
-     })
-     .catch((err) => {
-       setErrorMessage("Failed to send message. Please try again.");
-       setSuccessMessage("");
-     })
-     .finally(() => {
-       setIsSending(false);
-       setTimeout(() => {
-         setSuccessMessage("");
-         setErrorMessage("");
-       }, 2000);
-     });
- };
+    emailjs
+      .send(
+        "service_bd5ddzn",
+        "template_cs48k49",
+        {
+          email: "vy9412077@gmail.com",
+          email_from: trimmedEmail,
+          phone: trimmedPhone,
+          name: trimmedName,
+          message: trimmedMessage,
+        },
+        "BS_EWmVp3PR54E3_I"
+      )
+      .then(() => {
+        setStatus({
+          type: "success",
+          text: "Thank you! Your message has been delivered.",
+        });
+        setFormData({ name: "", email_from: "", phone: "", message: "" });
+      })
+      .catch(() => {
+        setStatus({
+          type: "error",
+          text: "Unable to send message right now. Please try emailing directly.",
+        });
+      })
+      .finally(() => {
+        setIsSending(false);
+        setTimeout(() => {
+          setStatus({ type: "", text: "" });
+        }, 5000);
+      });
+  };
 
- return (
-   <>
-     <div style={styles.maindiv} id="contact">
-       <h1
-         id={`${props.title}`}
-         className="text-5xl text-center font-serif mb-4 text-gray-700 font-semibold"
-       >
-         {typedText}
-         <span style={styles.blinking_cursor}>|</span>
-       </h1>
-       <div className="w-full h-1 mb-8 flex justify-center ">
-         <div className="w-10 h-1 bg-red-700 mb-20 text-center rounded-lg"></div>
-       </div>
+  return (
+    <section
+      id="contact"
+      className="border-t border-slate-100 bg-slate-50/70 py-20 lg:py-28"
+    >
+      <div className="mx-auto max-w-6xl px-6 sm:px-10">
+        <div className="max-w-2xl">
+          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-rose-600">
+            Get In Touch
+          </p>
+          <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            Let&apos;s Work Together
+          </h2>
+          <p className="mt-4 text-base leading-relaxed text-slate-600">
+            Whether you&apos;re hiring for a full-stack role or have a web
+            project in mind, feel free to reach out directly or send a message
+            below.
+          </p>
+        </div>
 
-       <p className="mb-20 text-center text-gray-400 text-m">
-         🌟 I offer a range of services tailored to meet your needs. If you're
-         looking for assistance or collaboration, don't hesitate to reach
-         out—let's create something amazing together!
-       </p>
+        <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12">
+          {/* Contact Details Column */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+            {contactDetailsData.map((item) => (
+              <Box
+                key={item.title}
+                logo={item.icon}
+                title={item.title}
+                value={item.value}
+                href={item.href}
+                hint={item.hint}
+              />
+            ))}
+          </div>
 
-       <div style={styles.seconddiv} className="mb-20">
-         {contactDetailsData.map((item) => (
-           <Box
-             key={item.title} // Add key prop for mapping
-             logo={item?.icon}
-             title={item?.title}
-             add={item?.add}
-             to={item?.to}
-             description={item?.description}
-             className={isVisible ? "contact-item visible" : "contact-item"}
-           />
-         ))}
-       </div>
+          {/* Contact Form Column */}
+          <div className="lg:col-span-7">
+            <form
+              onSubmit={handleSubmit}
+              className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-card sm:p-8"
+              noValidate
+            >
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                <div className="sm:col-span-2">
+                  <label
+                    htmlFor="name"
+                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600"
+                  >
+                    Full Name
+                  </label>
+                  <Input
+                    type="text"
+                    name="name"
+                    placeholder="John Doe"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
 
-       <div className="mt-5" style={styles.formContainer}>
-         <form style={styles.form} onSubmit={handleSubmit}>
-           {/* <p className="text-sm font-semibold text-red-600 mb-1">
-            Get in Touch!
-          </p> */}
-           <div style={styles.inputGroup}>
-             <Input
-               type="text"
-               name="name"
-               placeholder="Your Name"
-               value={formData.name || ''}
-               onChange={handleChange}
-               style={styles.input}
-               className="mx-0"
-             />
-             <Input
-               type="email"
-               name="email_from"
-               placeholder="Email"
-               value={formData.email_from || ''}
-               onChange={handleChange}
-               style={styles.input}
-               className="mx-0"
-             />
-             <Input
-               type="tel"
-               name="phone"
-               placeholder="Phone"
-               value={formData.phone || ''}
-               onChange={handleChange}
-               style={styles.input}
-               className="mx-0"
-             />
-             <TextArea
-               name="message"
-               style={{ ...styles.input, height: "100px" }}
-               placeholder="Message"
-               value={formData.message || ''}
-               onChange={handleChange}
-             />
-           </div>
-           {successMessage && (
-             <p className="text-green-600">{successMessage}</p>
-           )}
-           {errorMessage && <p className="text-red-600">{errorMessage}</p>}
-           <div style={{ textAlign: "center" }}>
-             <Button
-               label={isSending ? "Sending..." : "Send"}
-               disabled={isSending}
-               className={`bg-red-600 ${isSending ? 'opacity-50' : ''} hover:bg-white hover:text-gray-700 w-full p-3 border border-solid border-1 border-red-600 font-serif text-white rounded-lg`}
-             />
-           </div>
-         </form>
-       </div>
-     </div>
-   </>
- );
-};
+                <div>
+                  <label
+                    htmlFor="email_from"
+                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600"
+                  >
+                    Email Address
+                  </label>
+                  <Input
+                    type="email"
+                    name="email_from"
+                    placeholder="john@example.com"
+                    value={formData.email_from}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
 
-const styles = {
- maindiv: {
-   width: "100%",
-   height: "auto",
-   backgroundColor: "#fff",
-   padding: "100px 20px",
-   "@media (max-width: 400px)": {
-     padding: "0px 20px",
-   },
- },
- seconddiv: {
-   display: "flex",
-   flexDirection: "row",
-   flexWrap: "wrap",
-   justifyContent: "space-evenly",
- },
- formContainer: {
-   display: "flex",
-   justifyContent: "center",
- },
- form: {
-   width: "100%",
-   maxWidth: "800px",
- },
- inputGroup: {
-   display: "flex",
-   flexDirection: "column",
-   marginBottom: "3px",
- },
- input: {
-   color: "black",
-   padding: "20px",
-   backgroundColor: "#f4f1f1",
-   border: "0.5px solid gray",
-   borderRadius: "5px",
-   marginBottom: "8px",
-   width: "100%",
- },
- blinking_cursor: {
-   fontWeight: 100,
-   fontSize: "30px",
-   color: "red",
-   animation: "blink 0.7s infinite",
- }
+                <div>
+                  <label
+                    htmlFor="phone"
+                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600"
+                  >
+                    Phone Number
+                  </label>
+                  <Input
+                    type="tel"
+                    name="phone"
+                    placeholder="+91 98765 43210"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label
+                    htmlFor="message"
+                    className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-600"
+                  >
+                    Project or Inquiry Details
+                  </label>
+                  <TextArea
+                    name="message"
+                    rows={5}
+                    placeholder="Tell me about your project, role, or timeline..."
+                    value={formData.message}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+              </div>
+
+              {status.text && (
+                <div
+                  role="status"
+                  className={`mt-4 rounded-xl px-4 py-3 text-sm font-medium ${
+                    status.type === "success"
+                      ? "border border-emerald-200 bg-emerald-50 text-emerald-800"
+                      : "border border-rose-200 bg-rose-50 text-rose-800"
+                  }`}
+                >
+                  {status.text}
+                </div>
+              )}
+
+              <div className="mt-6">
+                <Button
+                  type="submit"
+                  disabled={isSending}
+                  className="w-full bg-slate-900 px-6 py-3.5 text-sm text-white hover:bg-rose-600"
+                >
+                  <span>{isSending ? "Sending Message..." : "Send Message"}</span>
+                  <SendRoundedIcon sx={{ fontSize: 17 }} />
+                </Button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 export default Contact;
