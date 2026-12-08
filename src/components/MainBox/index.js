@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import ArrowForwardRoundedIcon from "@mui/icons-material/ArrowForwardRounded";
 import DownloadRoundedIcon from "@mui/icons-material/DownloadRounded";
@@ -8,13 +8,6 @@ import MailOutlineRoundedIcon from "@mui/icons-material/MailOutlineRounded";
 import WhatsAppIcon from "@mui/icons-material/WhatsApp";
 import LocationOnOutlinedIcon from "@mui/icons-material/LocationOnOutlined";
 import { profileInfo } from "../../constant/sampleData";
-
-import styled, { keyframes } from "styled-components";
-
-// cursor blink
-const blink = keyframes`
-  50% { opacity: 0; }
-`;
 
 const MainBox = () => {
   const [roleIndex, setRoleIndex] = useState(0);
